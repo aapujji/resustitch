@@ -13,42 +13,42 @@
     > * {
         grid-column: 2 / 12;
     }
-}
 
-ul {
-    padding-left: var(--spacing);
-}
+    ul {
+        padding-left: var(--spacing);
+    }
 
-h1 {
-    font-weight: var(--bold);
-    text-align: center;
-    font-size: 2rem;
-}
+    h1 {
+        font-weight: var(--bold);
+        text-align: center;
+        font-size: 2rem;
+    }
 
-h2 {
-    padding-bottom: calc(var(--spacing)/4);
-    margin-bottom: var(--spacing);
-    font-size: var(--baseSize);
-    font-weight: var(--bold);
-    border-bottom: 2px solid;
-}
+    h2 {
+        padding-bottom: calc(var(--spacing)/4);
+        margin-bottom: var(--spacing);
+        font-size: var(--baseSize);
+        font-weight: var(--bold);
+        border-bottom: 2px solid var(--black);;
+    }
 
-h3 {
-    font-size: var(--baseSize);
-    font-weight: var(--semiBold);
-}
+    h3 {
+        font-size: var(--baseSize);
+        font-weight: var(--semiBold);
+    }
 
-h4 {
-    font-size: var(--baseSize);
-    font-weight: var(--normal);
-}
+    h4 {
+        font-size: var(--baseSize);
+        font-weight: var(--normal);
+    }
 
-.contact-info {
-    display: flex;
-    justify-content: center;
-    gap: calc(var(--spacing)/2);
-}
+    .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: calc(var(--spacing)/2);
+    }
 
-.work-dates {
-    gap: calc(var(--spacing)/2);
+    .work-dates {
+        gap: calc(var(--spacing)/2);
+    }
 }

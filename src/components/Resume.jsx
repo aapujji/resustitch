@@ -23,7 +23,7 @@ const Resume = ({user, education, workHistory}) => {
                             <h4>{item.position}</h4>
                             <ul className="responsibilities">
                                 {item.responsibilities.map((resp) => {
-                                    return <li key={resp.id} className="resp-item">{resp.content}</li>
+                                    return resp.content ? <li key={resp.id} className="resp-item">{resp.content}</li> : null;
                                 })}
                             </ul>
                             <div className="work-dates flex">

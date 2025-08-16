@@ -13,6 +13,7 @@ const UserDetailsForm = ({user, setUser}) => {
 
     return (
         <div className="resume-section flex">
+            <h2>Personal Details</h2>    
             <FormField 
                 name="fullName" 
                 labelContent="Full Name" 

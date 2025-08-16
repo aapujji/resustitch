@@ -25,22 +25,25 @@ const EducationForm = ({education, setEducation}) => {
     return (
         <div className="resume-section flex">
             <h2>Education</h2>
-            {education && education.map((item) => {
+            {education && education.map((item,index) => {
                 return (
                     <div className="education-form flex" key={item.id} data-id={item.id}>
                         <FormField 
+                            id={`schoolName-${index}`}
                             name="schoolName" 
                             labelContent="Name of Institution" 
                             value={item.schoolName} 
                             onChange={updateEducation}
                         />
                         <FormField 
+                            id={`degree-${index}`}
                             name="degree" 
                             labelContent="Degree" 
                             value={item.degree} 
                             onChange={updateEducation}
                         />
                         <FormField 
+                            id={`graduationYear-${index}`}
                             name="graduationYear" 
                             labelContent="Graduation Year" 
                             value={item.graduationYear} 

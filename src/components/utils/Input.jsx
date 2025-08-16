@@ -1,7 +1,7 @@
-const Input = ({name, onChange, value = "", type="text", inputMode = "text", placeholder = "", autocomplete = "off"}) => {
+const Input = ({name, onChange, id="", value = "", type="text", inputMode = "text", placeholder = "", autocomplete = "off"}) => {
     return (
         <input 
-            id={name}
+            id={id ? id : name}
             autoFocus
             name={name}
             onChange={(e) => onChange(e)}

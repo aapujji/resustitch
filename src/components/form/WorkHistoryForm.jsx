@@ -56,26 +56,29 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
     return (
         <div className="resume-section flex">
             <h2>Work History</h2>            
-            {workHistory && workHistory.map((item) => {
+            {workHistory && workHistory.map((item,index) => {
                 return (
                     <div className="work-history-form flex" key={item.id} data-id={item.id}>
                         <FormField 
+                            id={`companyName-${index}`}
                             name="companyName" 
                             labelContent="Company Name" 
                             value={item.companyName} 
                             onChange={updateWorkItem}
                         />
                         <FormField 
+                            id={`position-${index}`}
                             name="position" 
                             labelContent="Position" 
                             value={item.position} 
                             onChange={updateWorkItem}
                         />
                         <div className="responsibilities-form">
-                            {item.responsibilities && item.responsibilities.map((responsibility) => {
+                            {item.responsibilities && item.responsibilities.map((responsibility,index) => {
                                 return (
                                     <div key={responsibility.id} data-id={responsibility.id} className="resp-form">
                                         <FormField
+                                            id={`responsibility-${index}`}
                                             name="responsibility"
                                             value={responsibility.content}
                                             labelContent="Responsibility"
@@ -87,6 +90,7 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                         </div>
                         <Button buttonText="+ Add Responsibility" name="responsibility" onClick={addResponsibility} />
                         <FormField 
+                            id={`dateStarted-${index}`}
                             inputType="date"
                             name="dateStarted" 
                             labelContent="Date Started" 
@@ -94,6 +98,7 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                             onChange={updateWorkItem}
                         />
                         <FormField 
+                            id={`dateEnded-${index}`}
                             inputType="date"
                             name="dateEnded" 
                             labelContent="Date Ended" 
