@@ -1,9 +1,40 @@
-@import './button.css';
-@import './input.css';
-@import './label.css';
-
-h2 {
+.button {
+    background-color: var(--white);
     border: 0;
+    padding: calc(var(--spacing)/2);
+    border-radius: var(--borderRadius);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: var(--medium);
+    width: 100%;
+    text-align: left;
+
+    &:hover {
+        background-color: var(--lightGrey);
+    }
+}
+
+.input {
+    padding: calc(var(--spacing)/2);
+    border-radius: var(--borderRadius);
+    border: 1px solid var(--lightGrey);
+    transition: border ease-in-out .2s;
+    width: 100%;
+
+    &:focus {
+        outline: 0;
+        border: 1px solid var(--teal);
+        transition: border ease-in-out .2s;
+    }
+}
+
+.label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: var(--bold);
+    text-transform: uppercase;
+    padding: calc(var(--spacing)/4) 0;
+    color: var(--darkBlue);
 }
 
 .resume-form,
@@ -17,6 +48,12 @@ h2 {
 .resume-section {
     flex-direction: column;
     gap: calc(var(--spacing)/2);
+}
+
+.education-form,
+.work-history-form {
+    padding: var(--spacing);
+    border: 1px solid var(--lightGrey);
 }
 
 .date-fields {
