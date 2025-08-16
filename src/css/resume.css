@@ -1,0 +1,31 @@
+@import './button.css';
+@import './input.css';
+@import './label.css';
+
+.resume {
+    grid-template-columns: repeat(12, 1fr);
+    padding: var(--spacing);
+    gap: calc(var(--spacing)*2);
+
+    > * {
+        grid-column: 1 / 13;
+    }
+}
+
+h1 {
+    text-align: center;
+}
+
+.personal-details {
+    display: flex;
+    justify-content: center;
+}
+
+.field {
+    display: block;
+    padding: calc(var(--spacing)/2);
+
+    &:hover {
+        background-color: var(--lightGrey);
+    }
+}

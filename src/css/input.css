@@ -1,0 +1,10 @@
+.input {
+    padding: calc(var(--spacing)/2);
+    border-radius: var(--borderRadius);
+    border: 0;
+    width: 100%;
+
+    &:hover {
+        background-color: var(--lightGrey);
+    }
+}

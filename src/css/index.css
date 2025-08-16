@@ -1,0 +1,28 @@
+:root {
+    /* colors */
+    --white: #FFFFFF;
+    --black: #000000;
+    --darkerblue: #0B132B;
+    --darkblue: #1C2541;
+    --slateblue: #3A506B;
+    --lightGrey: #f0f0f0;
+    --teal: #5BC0BE;
+
+    /* spacing */
+    --spacing: 1rem;
+
+    /* fonts */
+    --normal: 400;
+    --medium: 500;
+    --semibold: 600;
+    --bold: 700;
+
+    --borderRadius: 4px;
+}
+
+#root {
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: 'Gelasio', Georgia, 'Times New Roman', Times, serif;
+    font-size: 0.875rem;
+}
