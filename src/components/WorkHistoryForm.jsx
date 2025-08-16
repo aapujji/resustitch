@@ -26,8 +26,7 @@ const WorkHistoryForm = () => {
 
     return (
         <div className="resume-section">
-            <h2>Work History</h2>
-            <Button buttonText="+ Add Work History" onClick={addWorkHistory} />                
+            <h2>Work History</h2>            
             {workHistory && workHistory.map((item) => {
                 return (
                     <div className="work-history" key={item.id} data-id={item.id}>
@@ -80,6 +79,7 @@ const WorkHistoryForm = () => {
                     </div>
                 )
             })}
+            <Button buttonText="+ Add Work History" onClick={addWorkHistory} />    
         </div>
     )
 }

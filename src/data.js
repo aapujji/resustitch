@@ -32,8 +32,7 @@ const educationObject = () => {
         id: crypto.randomUUID(),
         schoolName: "",
         degree: "",
-        dateStarted: "",
-        dateEnded: "",
+        graduationYear: "",
     }
     return obj;
 }
@@ -58,7 +57,9 @@ const userDetails = {
 };
 
 const formatDate = (date) => {
-    return format(date, "MMM d, yyyy");
+    const dateObj = new Date(date);
+    console.log(dateObj);
+    return dateObj.getFullYear() ? format(dateObj, "MMM d, yyyy") : format(dateObj, "MMM d");
 }
 
 export {

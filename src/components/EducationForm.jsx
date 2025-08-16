@@ -27,7 +27,6 @@ const EducationForm = () => {
     return (
         <div className="resume-section">
             <h2>Education</h2>
-            <Button buttonText="+ Add Education" onClick={addEducation} />
             {education && education.map((item) => {
                 return (
                     <div className="education" key={item.id} data-id={item.id}>
@@ -54,32 +53,21 @@ const EducationForm = () => {
                             }}
                         />
                         <FormField 
-                            inputType="date"
-                            userDetailId="dateStarted"
-                            userDetailName="Date Started"
-                            userDetailValue={item.dateStarted} 
+                            inputMode="numeric"
+                            userDetailId="graduationYear"
+                            userDetailName="Graduation Year"
+                            userDetailValue={item.graduationYear} 
                             updateUserDetails={updateEducation} 
                             elem={{
                                 type:'span', 
                                 props: {}, 
-                                children: item.dateStarted ? item.dateStarted : 'Date Started'
-                            }}
-                        />
-                        <FormField 
-                            inputType="date"
-                            userDetailId="dateEnded"
-                            userDetailName="Date Ended"
-                            userDetailValue={item.dateEnded} 
-                            updateUserDetails={updateEducation} 
-                            elem={{
-                                type:'span', 
-                                props: {}, 
-                                children: item.dateEnded ? item.dateEnded : 'Date Ended'
+                                children: item.graduationYear ? item.graduationYear : 'Graduation Year'
                             }}
                         />
                     </div>
                 )
             })}
+            <Button buttonText="+ Add Education" onClick={addEducation} />
         </div>
     )
 }

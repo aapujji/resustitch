@@ -6,5 +6,6 @@
 
     &:hover {
         background-color: var(--lightGrey);
+        outline: 0;
     }
 }
