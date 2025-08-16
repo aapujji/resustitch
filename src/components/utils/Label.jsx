@@ -1,8 +1,8 @@
-const Label = ({htmlFor, textContent, hidden}) => {
+const Label = ({htmlFor, content}) => {
     return (
         <label 
             htmlFor={htmlFor} 
-            className="label">{textContent}
+            className="label">{content}
         </label>
     )
 }

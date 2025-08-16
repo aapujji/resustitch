@@ -21,8 +21,7 @@
 }
 
 #root {
-    max-width: 900px;
     margin: 0 auto;
-    font-family: 'Gelasio', Georgia, 'Times New Roman', Times, serif;
     font-size: 0.875rem;
+    font-family: 'Inter', Helvetica, Arial, system-ui, sans-serif;
 }

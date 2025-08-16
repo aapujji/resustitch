@@ -58,7 +58,6 @@ const userDetails = {
 
 const formatDate = (date) => {
     const dateObj = new Date(date);
-    console.log(dateObj);
     return dateObj.getFullYear() ? format(dateObj, "MMM d, yyyy") : format(dateObj, "MMM d");
 }
 

@@ -1,0 +1,20 @@
+@import './button.css';
+@import './input.css';
+@import './label.css';
+
+.resume-form,
+.resume-section,
+.education-form,
+.work-history-form {
+    flex-direction: column;
+    gap: var(--spacing);
+}
+
+.resume-section {
+    flex-direction: column;
+    gap: calc(var(--spacing)/2);
+}
+
+.date-fields {
+    align-items: center;
+}

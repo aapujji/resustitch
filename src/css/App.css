@@ -2,7 +2,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Gelasio', Georgia, 'Times New Roman', Times, serif;
 }
 
 .flex {
@@ -11,4 +10,19 @@
 
 .grid {
     display: grid;
+}
+
+.container {
+    grid-template-columns: repeat(12, 1fr);
+}
+
+.sidebar {
+    background-color: var(--lightGrey);
+    grid-column: 1 / 5;
+    padding: var(--spacing);
+}
+
+.main-content {
+    grid-column: 5 / 13;
+    padding: var(--spacing);
 }

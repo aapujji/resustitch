@@ -1,15 +1,5 @@
-@import './button.css';
-@import './input.css';
-@import './label.css';
-
 .resume {
-    grid-template-columns: repeat(12, 1fr);
-    padding: var(--spacing);
-    gap: calc(var(--spacing)*2);
-
-    > * {
-        grid-column: 1 / 13;
-    }
+    font-family: 'Gelasio', Georgia, 'Times New Roman', Times, serif;
 }
 
 h1 {
@@ -19,18 +9,5 @@ h1 {
 .personal-details {
     display: flex;
     justify-content: center;
-}
-
-.field {
-    display: block;
-    padding: calc(var(--spacing)/4);
-    cursor: text;
-
-    &:hover {
-        background-color: var(--lightGrey);
-    }
-}
-
-.date-fields {
-    align-items: center;
+    gap: calc(var(--spacing)/2);
 }
