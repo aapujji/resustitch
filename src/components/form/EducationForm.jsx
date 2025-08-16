@@ -1,6 +1,6 @@
 import FormField from "./FormField";
 import Button from "../utils/Button";
-import { educationObject } from "../../data";
+import { educationObject, setData } from "../../data";
 
 const EducationForm = ({education, setEducation}) => {
     const updateEducation = (e) => {
@@ -12,6 +12,7 @@ const EducationForm = ({education, setEducation}) => {
             if (item.id === id) item[attribute] = value;
         });
         setEducation(currentEducation);
+        setData("educationData", currentEducation);
     }
 
     const addEducation = () => {

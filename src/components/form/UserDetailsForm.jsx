@@ -1,3 +1,4 @@
+import { setData } from "../../data";
 import FormField from "./FormField";
 
 const UserDetailsForm = ({user, setUser}) => {
@@ -7,6 +8,7 @@ const UserDetailsForm = ({user, setUser}) => {
         const updateUser = {...user};
         updateUser[attribute] = value;
         setUser(updateUser);
+        setData("userDetails", updateUser);
     }
 
     return (

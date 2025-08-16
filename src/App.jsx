@@ -15,7 +15,7 @@ function App() {
         workHistory,
         setUser,
         setEducation,
-        setWorkHistory
+        setWorkHistory,
     };
 
     return (

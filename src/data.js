@@ -4,9 +4,6 @@ const setData = (key, data) => {
     localStorage.setItem(key, JSON.stringify(data));
 }
 
-const education = [];
-const workHistory = [];
-
 const getData = (key) => {
     const savedData = JSON.parse(localStorage.getItem(key));
     if (savedData) return savedData;
@@ -19,12 +16,12 @@ const getUserDetails = () => {
 
 const getEducation = () => {
     const educationData = getData("educationData");
-    return educationData ? educationData : education;
+    return educationData ? educationData : [];
 }
 
 const getWorkHistory = () => {
     const workHistoryData = getData("workHistoryData");
-    return workHistoryData ? workHistoryData : workHistory;
+    return workHistoryData ? workHistoryData : [];
 }
 
 const educationObject = () => {
@@ -42,8 +39,17 @@ const workHistoryObject = () => {
         id: crypto.randomUUID(),
         companyName: "",
         position: "",
+        responsibilities: [],
         dateStarted: "",
         dateEnded: "",
+    }
+    return obj;
+}
+
+const responsibilityObject = () => {
+    const obj = {
+        id: crypto.randomUUID(),
+        content: "",
     }
     return obj;
 }
@@ -68,5 +74,6 @@ export {
     getWorkHistory,
     educationObject,
     workHistoryObject,
+    responsibilityObject,
     formatDate,
 }

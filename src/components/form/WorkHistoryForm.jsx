@@ -1,17 +1,33 @@
 import FormField from "./FormField";
 import Button from "../utils/Button";
-import { workHistoryObject } from '../../data';
+import { setData, workHistoryObject, responsibilityObject } from '../../data';
 
 const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
-    const updateWorkHistory = (e) => {
-        const value = e.target.value;
+    const updateWorkHistory = (e, newValue = null) => {
+        const value = newValue ? newValue : e.target.value;
         const attribute = e.target.name;
         const id = e.target.closest(".work-history-form").dataset.id;
         const currentWorkHistory = [...workHistory];
         currentWorkHistory.map((item) => {
-            if (item.id === id) item[attribute] = value;
+            if (item.id === id) {
+                if (attribute === "responsibility") {
+                    const respId = e.target.closest(".responsibility-item").dataset.id;
+                    if (respId) {
+                        item.responsibilities.map(resp => {
+                            if (resp.id === respId) {
+                                resp.content = value;
+                            }
+                        })
+                    } else {
+                        item.responsibilities.push(value);
+                    }
+                } else {
+                    item[attribute] = value;
+                }
+            }
         });
-        setWorkHistory(currentWorkHistory);        
+        setWorkHistory(currentWorkHistory);
+        setData("workHistoryData", currentWorkHistory);   
     }
 
     const addWorkHistory = () => {
@@ -19,6 +35,15 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
         const newWorkHistoryItem = workHistoryObject();
         currentWorkHistory.push(newWorkHistoryItem);
         setWorkHistory(currentWorkHistory);
+    }
+
+    const addResponsibility = (e) => {
+        const newResponsibility = responsibilityObject();
+        updateWorkHistory(e, newResponsibility);
+    }
+
+    const updateResponsibility = (e) => {
+
     }
 
     return (
@@ -39,6 +64,21 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                             value={item.position} 
                             onChange={updateWorkHistory}
                         />
+                        <div className="responsibilities-form">
+                            {item.responsibilities && item.responsibilities.map((responsibility) => {
+                                return (
+                                    <div key={responsibility.id} data-id={responsibility.id} className="responsibility-item">
+                                        <FormField
+                                            name="responsibility"
+                                            value={responsibility.content}
+                                            labelContent="Responsibility"
+                                            onChange={updateWorkHistory}
+                                        />
+                                    </div>
+                                )
+                            })}
+                        </div>
+                        <Button buttonText="+ Add Responsibility" name="responsibility" onClick={addResponsibility} />
                         <FormField 
                             inputType="date"
                             name="dateStarted" 

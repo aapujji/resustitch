@@ -1,6 +1,6 @@
-const Button = ({type="button", buttonText, onClick}) => {
+const Button = ({type="button", name, buttonText, onClick}) => {
     return (
-        <button type={type} className="button" onClick={() => onClick()}>{buttonText}</button>
+        <button type={type} name={name} className="button" onClick={(e) => onClick?.(e)}>{buttonText}</button>
     )
 }
 

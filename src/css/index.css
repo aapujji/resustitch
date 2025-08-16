@@ -14,13 +14,16 @@
     /* fonts */
     --normal: 400;
     --medium: 500;
-    --semibold: 600;
+    --semiBold: 600;
     --bold: 700;
 
     --borderRadius: 4px;
+
+    --baseSize: 0.875rem;
 }
 
 #root {
+    background-color: var(--lightGrey);
     margin: 0 auto;
     font-size: 0.875rem;
     font-family: 'Inter', Helvetica, Arial, system-ui, sans-serif;

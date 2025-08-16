@@ -14,10 +14,11 @@
 
 .container {
     grid-template-columns: repeat(12, 1fr);
+    min-height: 100vh;
 }
 
 .sidebar {
-    background-color: var(--lightGrey);
+    background-color: var(--white);
     grid-column: 1 / 5;
     padding: var(--spacing);
 }
