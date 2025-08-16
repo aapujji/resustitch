@@ -15,7 +15,12 @@
     }
 }
 
+ul {
+    padding-left: var(--spacing);
+}
+
 h1 {
+    font-weight: var(--bold);
     text-align: center;
     font-size: 2rem;
 }

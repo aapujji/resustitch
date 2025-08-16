@@ -18,16 +18,16 @@ const Resume = ({user, education, workHistory}) => {
                 <h2>Experience</h2>
                 {workHistory && workHistory.map((item) => {
                     return (
-                        <div key={item.id} className="">
+                        <div key={item.id} className="work-history-item">
                             <h3>{item.companyName}</h3>
                             <h4>{item.position}</h4>
                             <ul className="responsibilities">
-                                {item.responsibilities && item.responsibilities.map((responsibility) => {
-                                    <li className="responsibility-item">{responsibility}</li>
+                                {item.responsibilities.map((resp) => {
+                                    return <li key={resp.id} className="resp-item">{resp.content}</li>
                                 })}
                             </ul>
                             <div className="work-dates flex">
-                                <p>{item.dateStarted && formatDate(item.dateStarted)}</p> - <p>{item.dateEnded ? formatDate(item.dateEnded) : "Present"}</p>
+                                <p>{item.dateStarted && formatDate(item.dateStarted)}</p> {item.dateStarted && - <p>{item.dateEnded ? formatDate(item.dateEnded) : "Present"}</p>}
                             </div>
                         </div>
                     )

@@ -3,31 +3,37 @@ import Button from "../utils/Button";
 import { setData, workHistoryObject, responsibilityObject } from '../../data';
 
 const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
-    const updateWorkHistory = (e, newValue = null) => {
-        const value = newValue ? newValue : e.target.value;
+    const updateWorkHistory = (workHistory) => {
+        setWorkHistory(workHistory);
+        setData("workHistoryData", workHistory);
+    }
+
+    const updateWorkItem = (e) => {
+        const value = e.target.value;
         const attribute = e.target.name;
         const id = e.target.closest(".work-history-form").dataset.id;
         const currentWorkHistory = [...workHistory];
         currentWorkHistory.map((item) => {
-            if (item.id === id) {
-                if (attribute === "responsibility") {
-                    const respId = e.target.closest(".responsibility-item").dataset.id;
-                    if (respId) {
-                        item.responsibilities.map(resp => {
-                            if (resp.id === respId) {
-                                resp.content = value;
-                            }
-                        })
-                    } else {
-                        item.responsibilities.push(value);
+            if (item.id === id) item[attribute] = value;
+        });
+        updateWorkHistory(currentWorkHistory);
+    }
+
+    const updateResponsibilities = (e) => {
+        const value = e.target.value;
+        const workHistoryId = e.target.closest(".work-history-form").dataset.id;
+        const id = e.target.closest(".resp-form").dataset.id;
+        const currentWorkHistory = [...workHistory];
+        currentWorkHistory.map((item) => {
+            if (item.id === workHistoryId) {
+                item.responsibilities.map((resp) => {
+                    if (resp.id === id) {
+                        resp.content = value;
                     }
-                } else {
-                    item[attribute] = value;
-                }
+                })
             }
         });
-        setWorkHistory(currentWorkHistory);
-        setData("workHistoryData", currentWorkHistory);   
+        updateWorkHistory(currentWorkHistory);
     }
 
     const addWorkHistory = () => {
@@ -39,11 +45,12 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
 
     const addResponsibility = (e) => {
         const newResponsibility = responsibilityObject();
-        updateWorkHistory(e, newResponsibility);
-    }
-
-    const updateResponsibility = (e) => {
-
+        const id = e.target.closest(".work-history-form").dataset.id;
+        const currentWorkHistory = [...workHistory];
+        currentWorkHistory.map((item) => {
+            if (item.id === id) item.responsibilities.push(newResponsibility);
+        });
+        updateWorkHistory(currentWorkHistory);
     }
 
     return (
@@ -56,23 +63,23 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                             name="companyName" 
                             labelContent="Company Name" 
                             value={item.companyName} 
-                            onChange={updateWorkHistory}
+                            onChange={updateWorkItem}
                         />
                         <FormField 
                             name="position" 
                             labelContent="Position" 
                             value={item.position} 
-                            onChange={updateWorkHistory}
+                            onChange={updateWorkItem}
                         />
                         <div className="responsibilities-form">
                             {item.responsibilities && item.responsibilities.map((responsibility) => {
                                 return (
-                                    <div key={responsibility.id} data-id={responsibility.id} className="responsibility-item">
+                                    <div key={responsibility.id} data-id={responsibility.id} className="resp-form">
                                         <FormField
                                             name="responsibility"
                                             value={responsibility.content}
                                             labelContent="Responsibility"
-                                            onChange={updateWorkHistory}
+                                            onChange={updateResponsibilities}
                                         />
                                     </div>
                                 )
@@ -84,14 +91,14 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                             name="dateStarted" 
                             labelContent="Date Started" 
                             value={item.dateStarted} 
-                            onChange={updateWorkHistory}
+                            onChange={updateWorkItem}
                         />
                         <FormField 
                             inputType="date"
                             name="dateEnded" 
                             labelContent="Date Ended" 
                             value={item.dateEnded} 
-                            onChange={updateWorkHistory}
+                            onChange={updateWorkItem}
                         />
                     </div>
                 )
