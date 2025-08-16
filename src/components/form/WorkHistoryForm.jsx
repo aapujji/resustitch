@@ -55,7 +55,10 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
 
     return (
         <div className="resume-section flex">
-            <h2>Work History</h2>            
+            <div className="section-header">
+                <h2>Work History</h2>
+                <Button buttonText="Add" onClick={addWorkHistory} />
+            </div>            
             {workHistory && workHistory.map((item,index) => {
                 return (
                     <div className="work-history-form flex" key={item.id} data-id={item.id}>
@@ -108,7 +111,6 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                     </div>
                 )
             })}
-            <Button buttonText="+ Add Work History" onClick={addWorkHistory} />    
         </div>
     )
 }

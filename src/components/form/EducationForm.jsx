@@ -24,7 +24,10 @@ const EducationForm = ({education, setEducation}) => {
 
     return (
         <div className="resume-section flex">
-            <h2>Education</h2>
+            <div className="section-header">
+                <h2>Education</h2>
+                <Button buttonText="Add" onClick={addEducation} />
+            </div>
             {education && education.map((item,index) => {
                 return (
                     <div className="education-form flex" key={item.id} data-id={item.id}>
@@ -52,7 +55,6 @@ const EducationForm = ({education, setEducation}) => {
                     </div>
                 )
             })}
-            <Button buttonText="+ Add Education" onClick={addEducation} />
         </div>
     )
 }
