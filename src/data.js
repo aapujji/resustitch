@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { format, isValid } from "date-fns";
 
 const setData = (key, data) => {
     localStorage.setItem(key, JSON.stringify(data));
@@ -63,8 +63,8 @@ const userDetails = {
 };
 
 const formatDate = (date) => {
-    const dateObj = new Date(date);
-    return dateObj.getFullYear() ? format(dateObj, "MMM d, yyyy") : format(dateObj, "MMM d");
+    const dateObj = new Date(date + "T00:00:00-05:00");
+    return isValid(dateObj) ? dateObj.getFullYear() ? format(dateObj, "MMM d, yyyy") : format(dateObj, "MMM d") : false;
 }
 
 export {

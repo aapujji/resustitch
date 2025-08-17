@@ -7,31 +7,38 @@ import removeImg from '../../assets/remove.svg';
 const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
     const removeIcon = <Icon imgSrc={removeImg} alt="ermove" />
 
-    const updateWorkHistory = (workHistory) => {
-        setWorkHistory(workHistory);
-        setData("workHistoryData", workHistory);
+    const updateWorkHistory = (newWorkHistory) => {
+        setWorkHistory(newWorkHistory);
+        setData("workHistoryData", newWorkHistory);
+    }
+
+    const getTarget = (e) => {
+        return {
+            type: e.target.type,
+            value: e.target.value,
+            dateValue: e.target.valueAsDate,
+            attribute: e.target.name,
+            workHistoryId: e.target.closest(".work-history-form").dataset.id,
+            respId: e.target.closest(".resp-form") ? e.target.closest(".resp-form").dataset.id : null,
+        }
     }
 
     const updateWorkItem = (e) => {
-        const value = e.target.value;
-        const attribute = e.target.name;
-        const id = e.target.closest(".work-history-form").dataset.id;
+        const { type, value, dateValue, attribute, workHistoryId } = getTarget(e);
         const currentWorkHistory = [...workHistory];
         currentWorkHistory.map((item) => {
-            if (item.id === id) item[attribute] = value;
+            if (item.id === workHistoryId) item[attribute] = value;
         });
         updateWorkHistory(currentWorkHistory);
     }
 
     const updateResponsibilities = (e) => {
-        const value = e.target.value;
-        const workHistoryId = e.target.closest(".work-history-form").dataset.id;
-        const id = e.target.closest(".resp-form").dataset.id;
+        const { value, workHistoryId, respId } = getTarget(e);
         const currentWorkHistory = [...workHistory];
         currentWorkHistory.map((item) => {
             if (item.id === workHistoryId) {
                 item.responsibilities.map((resp) => {
-                    if (resp.id === id) {
+                    if (resp.id === respId) {
                         resp.content = value;
                     }
                 })

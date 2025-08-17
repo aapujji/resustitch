@@ -27,7 +27,7 @@ const Resume = ({user, education, workHistory}) => {
                                 })}
                             </ul>
                             <div className="work-dates flex">
-                                <p>{item.dateStarted && formatDate(item.dateStarted)}</p> {item.dateStarted && - <p>{item.dateEnded ? formatDate(item.dateEnded) : "Present"}</p>}
+                                <p>{item.dateStarted && formatDate(item.dateStarted)}</p> {item.dateStarted && <span>-</span>} {<p>{item.dateEnded ? formatDate(item.dateEnded) : "Present"}</p>}
                             </div>
                         </div>
                     )

@@ -4,31 +4,40 @@ import Icon from "../utils/Icon";
 import { educationObject, setData } from "../../data";
 
 const EducationForm = ({education, setEducation}) => {
-    const updateEducation = (e) => {
-        const value = e.target.value;
-        const attribute = e.target.name;
-        const id = e.target.closest(".education-form").dataset.id;
-        const currentEducation = [...education];
-        currentEducation.map((item) => {
-            if (item.id === id) item[attribute] = value;
-        });
-        setEducation(currentEducation);
-        setData("educationData", currentEducation);
+    const updateEducation = (newEducation) => {
+        setEducation(newEducation);
+        setData("educationData", newEducation);
+    }
+
+    const getTarget = (e) => {
+        return {
+            value: e.target.value,
+            attribute: e.target.name,
+            educationId: e.target.closest(".education-form").dataset.id,
+        }
     }
 
     const addEducation = () => {
         const currentEducation = [...education]; 
         const newEducationItem = educationObject();
         currentEducation.push(newEducationItem);
-        setEducation(currentEducation);
-        setData("educationData", currentEducation);
+        updateEducation(currentEducation);
+    }
+
+    const updateEducationItem = (e) => {
+        const { value, attribute, educationId } = getTarget(e);
+        const currentEducation = [...education];
+        currentEducation.map((item) => {
+            if (item.id === educationId) item[attribute] = value;
+        });
+        updateEducation(currentEducation);
     }
 
     const deleteEducation = (e) => {
-        const id = e.target.closest(".education-form").dataset.id;
+        const { educationId } = getTarget(e);
         const currentEducation = [...education];
         currentEducation.map((item,index) => {
-            if (item.id === id) {
+            if (item.id === educationId) {
                 currentEducation.splice(index, 1);
             }
         })
@@ -49,21 +58,21 @@ const EducationForm = ({education, setEducation}) => {
                             name="schoolName" 
                             labelContent="Name of Institution" 
                             value={item.schoolName} 
-                            onChange={updateEducation}
+                            onChange={updateEducationItem}
                         />
                         <FormField 
                             id={`degree-${index}`}
                             name="degree" 
                             labelContent="Degree" 
                             value={item.degree} 
-                            onChange={updateEducation}
+                            onChange={updateEducationItem}
                         />
                         <FormField 
                             id={`graduationYear-${index}`}
                             name="graduationYear" 
                             labelContent="Graduation Year" 
                             value={item.graduationYear} 
-                            onChange={updateEducation}
+                            onChange={updateEducationItem}
                         />
                         <Button buttonText="delete" onClick={deleteEducation} />
                     </div>
