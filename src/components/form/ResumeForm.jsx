@@ -4,7 +4,7 @@ import WorkHistoryForm from "./WorkHistoryForm";
 import Button from "../utils/Button";
 import Icon from "../utils/Icon";
 import downloadImg from '../../assets/download.svg';
-import { jsPDF } from 'jsPDF';
+// import { jsPDF } from 'jsPDF';
 import '../../css/form.css';
 
 const ResumeForm = ({props}) => {
@@ -17,13 +17,13 @@ const ResumeForm = ({props}) => {
         setWorkHistory,
     } = props;
 
-    const downloadIcon = <Icon imgSrc={downloadImg} alt="downlaod pdf" />;
+    // const downloadIcon = <Icon imgSrc={downloadImg} alt="downlaod pdf" width="24" />;
 
-    const downloadPDF = () => {
-        const pdf = new jsPDF();
-        const resume = document.querySelector(".resume");
-        console.log(doc);
-    }
+    // const downloadPDF = () => {
+    //     const pdf = new jsPDF();
+    //     const resume = document.querySelector(".resume");
+    //     console.log(doc);
+    // }
 
     return (
         <div className="resume-form flex">

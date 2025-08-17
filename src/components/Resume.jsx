@@ -10,7 +10,7 @@ const Resume = ({user, education, workHistory}) => {
                     <span>{user.email}</span>
                     <span>{user.phone}</span>
                     <span>
-                        <span>{user.city}</span>{(user.city && user.state) && <span>, </span>}<span>{user.state}</span>
+                        <span>{user.city}</span>{(user.city && user.state) && <span>,</span>} <span>{user.state}</span>
                     </span>
                 </div>
             </div>

@@ -6,19 +6,25 @@
     cursor: pointer;
     font-size: 0.875rem;
     font-weight: var(--medium);
-    width: 100%;
+    width: fit-content;
     text-align: left;
     display: flex;
     align-items: center;
     gap: calc(var(--spacing)/2);
     justify-content: center;
 
-    &:hover {
-        background-color: var(--lightGrey);
-    }
+    &.add-resp-button {
+        /* width: 100%; */
+        font-weight: var(--semiBold);
+        justify-content: start;
+        color: var(--teal);
+        text-align: left;
+        transition: all ease-in-out .1s;
 
-    .icon {
-        width: 24px;
+        &:hover {
+            color: var(--darkBlue);
+            transition: all ease-in-out .1s;
+        }
     }
 
     &.download-button {
@@ -30,6 +36,10 @@
             background-color: rgba(91, 192, 190, 0.8);
             transition: all ease-in-out 0.3s;
         }
+    }
+
+    &.delete-button {
+        width: fit-content;
     }
 }
 
@@ -94,7 +104,7 @@
         letter-spacing: 0.2px;
 
         &:hover {
-            background-color: var(--darkBlue);
+            background-color: var(--slateBlue80);
             transition: all ease-in-out .3s;
         }
     }

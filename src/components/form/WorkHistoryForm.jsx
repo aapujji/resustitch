@@ -1,8 +1,12 @@
 import FormField from "./FormField";
 import Button from "../utils/Button";
+import Icon from "../utils/Icon";
 import { setData, workHistoryObject, responsibilityObject } from '../../data';
+import removeImg from '../../assets/remove.svg';
 
 const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
+    const removeIcon = <Icon imgSrc={removeImg} alt="ermove" />
+
     const updateWorkHistory = (workHistory) => {
         setWorkHistory(workHistory);
         setData("workHistoryData", workHistory);
@@ -40,7 +44,7 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
         const currentWorkHistory = [...workHistory];
         const newWorkHistoryItem = workHistoryObject();
         currentWorkHistory.push(newWorkHistoryItem);
-        setWorkHistory(currentWorkHistory);
+        updateWorkHistory(currentWorkHistory);
     }
 
     const addResponsibility = (e) => {
@@ -50,6 +54,33 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
         currentWorkHistory.map((item) => {
             if (item.id === id) item.responsibilities.push(newResponsibility);
         });
+        updateWorkHistory(currentWorkHistory);
+    }
+
+    const deleteWorkHistory= (e) => {
+        const id = e.target.closest(".work-history-form").dataset.id;
+        const currentWorkHistory = [...workHistory];
+        currentWorkHistory.map((item,index) => {
+            if (item.id === id) {
+                currentWorkHistory.splice(index, 1);
+            }
+        })
+        updateWorkHistory(currentWorkHistory);
+    }
+
+    const deleteResponsibility = (e) => {
+        const workHistoryId = e.target.closest(".work-history-form").dataset.id;
+        const respId = e.target.closest(".resp-form").dataset.id;
+        const currentWorkHistory = [...workHistory];
+        currentWorkHistory.map((item) => {
+            if (item.id === workHistoryId) {
+                item.responsibilities.map((resp,index) => {
+                    if (resp.id === respId) {
+                        item.responsibilities.splice(index, 1);
+                    }
+                })
+            }
+        })
         updateWorkHistory(currentWorkHistory);
     }
 
@@ -87,11 +118,12 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                                             labelContent="Responsibility"
                                             onChange={updateResponsibilities}
                                         />
+                                        <Button icon={removeIcon} onClick={deleteResponsibility} />
                                     </div>
                                 )
                             })}
                         </div>
-                        <Button buttonText="+ Add Responsibility" name="responsibility" onClick={addResponsibility} />
+                        <Button buttonText="+ Add Responsibility" name="responsibility" onClick={addResponsibility} classNames="add-resp-button" />
                         <FormField 
                             id={`dateStarted-${index}`}
                             inputType="date"
@@ -108,6 +140,7 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                             value={item.dateEnded} 
                             onChange={updateWorkItem}
                         />
+                        <Button buttonText="delete" onClick={deleteWorkHistory} />
                     </div>
                 )
             })}

@@ -1,5 +1,6 @@
 import FormField from "./FormField";
 import Button from "../utils/Button";
+import Icon from "../utils/Icon";
 import { educationObject, setData } from "../../data";
 
 const EducationForm = ({education, setEducation}) => {
@@ -20,6 +21,18 @@ const EducationForm = ({education, setEducation}) => {
         const newEducationItem = educationObject();
         currentEducation.push(newEducationItem);
         setEducation(currentEducation);
+        setData("educationData", currentEducation);
+    }
+
+    const deleteEducation = (e) => {
+        const id = e.target.closest(".education-form").dataset.id;
+        const currentEducation = [...education];
+        currentEducation.map((item,index) => {
+            if (item.id === id) {
+                currentEducation.splice(index, 1);
+            }
+        })
+        updateEducation(currentEducation);
     }
 
     return (
@@ -52,6 +65,7 @@ const EducationForm = ({education, setEducation}) => {
                             value={item.graduationYear} 
                             onChange={updateEducation}
                         />
+                        <Button buttonText="delete" onClick={deleteEducation} />
                     </div>
                 )
             })}
