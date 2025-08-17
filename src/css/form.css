@@ -8,9 +8,28 @@
     font-weight: var(--medium);
     width: 100%;
     text-align: left;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing)/2);
+    justify-content: center;
 
     &:hover {
         background-color: var(--lightGrey);
+    }
+
+    .icon {
+        width: 24px;
+    }
+
+    &.download-button {
+        background-color: rgba(91, 192, 190, 1);
+        transition: all ease-in-out 0.3s;
+        color: var(--white);
+
+        &:hover {
+            background-color: rgba(91, 192, 190, 0.8);
+            transition: all ease-in-out 0.3s;
+        }
     }
 }
 
@@ -37,7 +56,11 @@
     color: var(--darkBlue);
 }
 
-.resume-form,
+.resume-form {
+    flex-direction: column;;
+    gap: calc(var(--spacing)*2);
+}
+
 .resume-section,
 .education-form,
 .work-history-form {

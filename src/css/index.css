@@ -1,12 +1,13 @@
 :root {
     /* colors */
-    --white: #FFFFFF;
-    --black: #000000;
-    --darkerBlue: #0B132B;
-    --darkBlue: #1C2541;
-    --slateBlue: #3A506B;
-    --lightGrey: #f0f0f0;
-    --teal: #5BC0BE;
+    --white: rgb(255, 255, 255);
+    --black: rgb(0, 0, 0);
+    --darkerBlue: rgb(11, 19, 43);
+    --darkBlue: rgb(28, 37, 65);
+    --slateBlue: rgb(58, 80, 107);
+    --lightGrey: rgb(240, 240, 240);
+    --teal: rgb(91, 192, 190);
+    --teal80: rgba(91, 192, 190, 0.8);
 
     /* spacing */
     --spacing: 1rem;

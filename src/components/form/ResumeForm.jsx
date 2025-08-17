@@ -1,6 +1,10 @@
 import EducationForm from "./EducationForm";
 import UserDetailsForm from "./UserDetailsForm";
 import WorkHistoryForm from "./WorkHistoryForm";
+import Button from "../utils/Button";
+import Icon from "../utils/Icon";
+import downloadImg from '../../assets/download.svg';
+import { jsPDF } from 'jsPDF';
 import '../../css/form.css';
 
 const ResumeForm = ({props}) => {
@@ -12,8 +16,18 @@ const ResumeForm = ({props}) => {
         setEducation,
         setWorkHistory,
     } = props;
+
+    const downloadIcon = <Icon imgSrc={downloadImg} alt="downlaod pdf" />;
+
+    const downloadPDF = () => {
+        const pdf = new jsPDF();
+        const resume = document.querySelector(".resume");
+        console.log(doc);
+    }
+
     return (
         <div className="resume-form flex">
+            {/* <Button classNames="download-button" icon={downloadIcon} buttonText="Download PDF" onClick={downloadPDF} />             */}
             <UserDetailsForm user={user} setUser={setUser} />
             <EducationForm education={education} setEducation={setEducation} />
             <WorkHistoryForm workHistory={workHistory} setWorkHistory={setWorkHistory} />
