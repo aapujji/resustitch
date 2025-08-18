@@ -20,7 +20,7 @@
 .sidebar {
     background-color: var(--white);
     grid-column: 1 / 5;
-    padding: calc(var(--spacing)*2);
+    padding: var(--spacing);
     width: 30%;
     height: 100vh;
     overflow: auto;
