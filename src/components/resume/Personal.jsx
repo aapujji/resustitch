@@ -2,7 +2,7 @@ import { formatPhoneNumber } from "../../data";
 
 const Personal = (props) => {
     const { user } = props;
-    const phone = formatPhoneNumber(user.phone);
+    const phone = user.phone ? formatPhoneNumber(user.phone) : "";
     return ( <div className="personal-info">
             <h1>{user.fullName}</h1>
             <div className="contact-info">
