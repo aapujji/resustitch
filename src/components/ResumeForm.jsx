@@ -7,7 +7,6 @@ import downloadImg from '../assets/download.svg';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import '../css/form.css';
-import { useRef } from "react";
 
 const ResumeForm = ({props}) => {
     const {
