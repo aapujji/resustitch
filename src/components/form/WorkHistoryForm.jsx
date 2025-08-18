@@ -1,5 +1,6 @@
 import FormField from "./FormField";
 import Button from "../utils/Button";
+import DeleteButton from "./DeleteButton";
 import Icon from "../utils/Icon";
 import { setData, workHistoryObject, responsibilityObject } from '../../data';
 import removeImg from '../../assets/remove.svg';
@@ -100,6 +101,7 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
             {workHistory && workHistory.map((item,index) => {
                 return (
                     <div className="work-history-form flex" key={item.id} data-id={item.id}>
+                        <DeleteButton onClick={deleteWorkHistory} />
                         <FormField 
                             id={`companyName-${index}`}
                             name="companyName" 
@@ -147,7 +149,6 @@ const WorkHistoryForm = ({workHistory, setWorkHistory}) => {
                             value={item.dateEnded} 
                             onChange={updateWorkItem}
                         />
-                        <Button buttonText="delete" onClick={deleteWorkHistory} />
                     </div>
                 )
             })}

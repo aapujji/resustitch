@@ -39,7 +39,21 @@
     }
 
     &.delete-button {
+        opacity: 0;
+        visibility: hidden;
+        box-shadow: 7px -1px 10px rgba(0,0,0,0.1);
+        border: 2px solid var(--lightGrey);
+        transition: all ease-in-out .1s;
+        border-radius: 50%;
         width: fit-content;
+        position: absolute;
+        right: -1rem;
+        bottom: -1rem;
+
+        &:hover {
+            border-color: var(--darkBlue);
+            transition: all ease-in-out 0.1s;
+        }
     }
 }
 
@@ -81,6 +95,19 @@
 .resume-section {
     flex-direction: column;
     gap: calc(var(--spacing)/2);
+}
+
+.education-form,
+.work-history-form,
+.resp-form {
+    position: relative;
+
+    &:hover {
+        .delete-button {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
 }
 
 .section-header {

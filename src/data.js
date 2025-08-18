@@ -67,6 +67,10 @@ const formatDate = (date) => {
     return isValid(dateObj) ? dateObj.getFullYear() ? format(dateObj, "MMM d, yyyy") : format(dateObj, "MMM d") : false;
 }
 
+const formatPhoneNumber = (number) => {
+    return `(${number.slice(0,3)}) ${number.slice(3,6)} ${number.slice(6)}`;
+}
+
 export {
     setData,
     getUserDetails,
@@ -76,4 +80,5 @@ export {
     workHistoryObject,
     responsibilityObject,
     formatDate,
+    formatPhoneNumber,
 }

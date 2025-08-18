@@ -1,6 +1,6 @@
 import FormField from "./FormField";
 import Button from "../utils/Button";
-import Icon from "../utils/Icon";
+import DeleteButton from "./DeleteButton";
 import { educationObject, setData } from "../../data";
 
 const EducationForm = ({education, setEducation}) => {
@@ -53,6 +53,7 @@ const EducationForm = ({education, setEducation}) => {
             {education && education.map((item,index) => {
                 return (
                     <div className="education-form flex" key={item.id} data-id={item.id}>
+                        <DeleteButton onClick={deleteEducation} />
                         <FormField 
                             id={`schoolName-${index}`}
                             name="schoolName" 
@@ -74,7 +75,6 @@ const EducationForm = ({education, setEducation}) => {
                             value={item.graduationYear} 
                             onChange={updateEducationItem}
                         />
-                        <Button buttonText="delete" onClick={deleteEducation} />
                     </div>
                 )
             })}
