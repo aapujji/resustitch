@@ -1,35 +1,31 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { getEducation, getUserDetails, getWorkHistory } from './data';
+import Sidebar from './components/Sidebar';
+import Resume from './components/Resume';
+import { useState } from 'react';
+import './css/App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+    const [user, setUser] = useState(getUserDetails());
+    const [education, setEducation] = useState(getEducation());
+    const [workHistory, setWorkHistory] = useState(getWorkHistory());
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    const data = {
+        user,
+        education,
+        workHistory,
+        setUser,
+        setEducation,
+        setWorkHistory,
+    };
+
+    return (
+        <div className="container grid">
+            <Sidebar props={data} />
+            <main className="main-content">
+                <Resume user={data.user} education={data.education} workHistory={data.workHistory} />
+            </main>
+        </div>
+    )
 }
 
 export default App

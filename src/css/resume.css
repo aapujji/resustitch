@@ -1,0 +1,55 @@
+.resume {
+    background-color: var(--white);
+    font-family: 'Gelasio', Georgia, 'Times New Roman', Times, serif;
+    max-width: 816px;
+    aspect-ratio: 1 / 1.29;
+    margin: 0 auto;
+    padding: calc(var(--spacing)*2);
+    grid-auto-flow: row;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: calc(var(--spacing)*2);
+    position: relative;
+
+    > * {
+        grid-column: 2 / 12;
+    }
+
+    ul {
+        padding-left: var(--spacing);
+    }
+
+    h1 {
+        font-weight: var(--bold);
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        padding-bottom: calc(var(--spacing)/4);
+        margin-bottom: var(--spacing);
+        font-size: var(--baseSize);
+        font-weight: var(--bold);
+        border-bottom: 2px solid var(--black);;
+    }
+
+    h3 {
+        font-size: var(--baseSize);
+        font-weight: var(--semiBold);
+    }
+
+    h4 {
+        font-size: var(--baseSize);
+        font-weight: var(--normal);
+    }
+
+    .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: calc(var(--spacing)/2);
+    }
+
+    .work-dates {
+        gap: calc(var(--spacing)/2);
+    }
+}

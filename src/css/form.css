@@ -1,0 +1,149 @@
+.button {
+    background-color: var(--white);
+    border: 0;
+    padding: calc(var(--spacing)/2);
+    border-radius: var(--borderRadius);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: var(--medium);
+    width: fit-content;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing)/2);
+    justify-content: center;
+
+    &.add-resp-button {
+        /* width: 100%; */
+        font-weight: var(--semiBold);
+        justify-content: start;
+        color: var(--teal);
+        text-align: left;
+        transition: all ease-in-out .1s;
+
+        &:hover {
+            color: var(--darkBlue);
+            transition: all ease-in-out .1s;
+        }
+    }
+
+    &.download-button {
+        background-color: rgba(91, 192, 190, 1);
+        transition: all ease-in-out 0.3s;
+        color: var(--white);
+
+        &:hover {
+            background-color: rgba(91, 192, 190, 0.8);
+            transition: all ease-in-out 0.3s;
+        }
+    }
+
+    &.delete-button {
+        opacity: 0;
+        visibility: hidden;
+        box-shadow: 7px -1px 10px rgba(0,0,0,0.1);
+        border: 2px solid var(--lightGrey);
+        transition: all ease-in-out .1s;
+        border-radius: 50%;
+        width: fit-content;
+        position: absolute;
+        right: -1rem;
+        bottom: -1rem;
+
+        &:hover {
+            border-color: var(--darkBlue);
+            transition: all ease-in-out 0.1s;
+        }
+    }
+}
+
+.input {
+    padding: calc(var(--spacing)/2);
+    border-radius: var(--borderRadius);
+    border: 1px solid var(--slateBlue);
+    transition: border ease-in-out .2s;
+    width: 100%;
+
+    &:focus {
+        outline: 0;
+        border: 1px solid var(--teal);
+        transition: border ease-in-out .2s;
+    }
+}
+
+.label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: var(--bold);
+    text-transform: uppercase;
+    padding: calc(var(--spacing)/4) 0;
+    color: var(--darkBlue);
+}
+
+.resume-form {
+    flex-direction: column;;
+    gap: calc(var(--spacing)*2);
+}
+
+.resume-section,
+.education-form,
+.work-history-form {
+    flex-direction: column;
+    gap: var(--spacing);
+}
+
+.resume-section {
+    flex-direction: column;
+    gap: calc(var(--spacing)/2);
+}
+
+.education-form,
+.work-history-form,
+.resp-form {
+    position: relative;
+
+    &:hover {
+        .delete-button {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+.section-header {
+    display: flex;
+    border-bottom: 3px solid var(--teal);
+    padding-bottom: calc(var(--spacing)/4);
+
+    h2 {
+        flex: 1;
+    }
+
+    .button {
+        margin-left: auto;
+        width: auto;
+        background-color: var(--slateBlue);
+        color: var(--white);
+        transition: all ease-in-out .3s;
+        text-transform: uppercase;
+        font-weight: var(--bold);
+        font-size: 0.7rem;
+        letter-spacing: 0.2px;
+
+        &:hover {
+            background-color: var(--slateBlue80);
+            transition: all ease-in-out .3s;
+        }
+    }
+}
+
+.education-form,
+.work-history-form {
+    padding: var(--spacing);
+    border: 1px solid var(--lightGrey);
+    border-radius: var(--borderRadius);
+}
+
+.date-fields {
+    align-items: center;
+}

@@ -1,0 +1,40 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.container {
+    grid-template-columns: repeat(12, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    background-color: var(--white);
+    grid-column: 1 / 5;
+    padding: calc(var(--spacing)*2);
+    width: 30%;
+    height: 100vh;
+    overflow: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    h2 {
+        color: var(--darkBlue);
+    }
+}
+
+.main-content {
+    grid-column: 5 / 13;
+    padding: var(--spacing);
+}
