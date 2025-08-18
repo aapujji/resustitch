@@ -1,4 +1,4 @@
-import ResumeForm from "./form/ResumeForm";
+import ResumeForm from "./ResumeForm";
 
 const Sidebar = ({props}) => {
     return (

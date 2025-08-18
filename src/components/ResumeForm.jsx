@@ -1,11 +1,11 @@
-import EducationForm from "./EducationForm";
-import UserDetailsForm from "./UserDetailsForm";
-import WorkHistoryForm from "./WorkHistoryForm";
-import Button from "../utils/Button";
-import Icon from "../utils/Icon";
-import downloadImg from '../../assets/download.svg';
+import EducationForm from "./form/EducationForm";
+import UserDetailsForm from "./form/UserDetailsForm";
+import WorkHistoryForm from "./form/WorkHistoryForm";
+// import Button from "./utils/Button";
+// import Icon from "./utils/Icon";
+// import downloadImg from '../../assets/download.svg';
 // import { jsPDF } from 'jsPDF';
-import '../../css/form.css';
+import '../css/form.css';
 
 const ResumeForm = ({props}) => {
     const {
